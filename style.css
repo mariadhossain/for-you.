@@ -1,0 +1,146 @@
+/* --- CSS STYLING --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+    position: relative;
+}
+
+/* --- FLOATING BACKGROUND ICONS CSS --- */
+.floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1; /* Background a rakhlam */
+    pointer-events: none; /* Mouse block korbe na */
+}
+
+.floating-icons .icon {
+    position: absolute;
+    opacity: 0.6;
+    animation: floatIcon 6s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(255, 77, 109, 0.2));
+}
+
+/* Random positions for icons */
+.floating-icons .icon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; font-size: 55px; }
+.floating-icons .icon:nth-child(2) { top: 75%; left: 80%; animation-delay: 1s; font-size: 45px; }
+.floating-icons .icon:nth-child(3) { top: 35%; left: 85%; animation-delay: 2s; font-size: 50px; }
+.floating-icons .icon:nth-child(4) { top: 80%; left: 15%; animation-delay: 0.5s; font-size: 40px; }
+.floating-icons .icon:nth-child(5) { top: 20%; left: 75%; animation-delay: 1.5s; font-size: 60px; }
+.floating-icons .icon:nth-child(6) { top: 50%; left: 5%; animation-delay: 2.5s; font-size: 45px; }
+.floating-icons .icon:nth-child(7) { top: 85%; left: 50%; animation-delay: 1.2s; font-size: 55px; }
+.floating-icons .icon:nth-child(8) { top: 15%; left: 45%; animation-delay: 0.8s; font-size: 45px; }
+
+@keyframes floatIcon {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(10deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* --- MAIN CARD CSS --- */
+.card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.25);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    transition: all 0.4s ease;
+    z-index: 10; /* Icon gulor upore thakbe */
+    position: relative;
+}
+
+.gif-container img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #ff4d6d;
+    font-size: 24px;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+p {
+    color: #4a4a4a;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    min-height: 60px;
+    align-items: center;
+}
+
+.menu-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.primary-btn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+.primary-btn:hover {
+    transform: scale(1.05);
+    background-color: #ff758f;
+}
+
+#no-btn {
+    background-color: #6c757d;
+    color: white;
+    z-index: 999;
+    transition: none; /* Instant teleport, no delay */
+}
+
+.summary-box {
+    background: #fff0f3;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+    border-left: 4px solid #ff4d6d;
+    text-align: left;
+}
+
+.summary-item {
+    font-size: 15px;
+    margin-bottom: 5px;
+    color: #555;
+}
